@@ -138,7 +138,7 @@
         }
 
         .footer-links {
-            text-align: center;
+            text-align: left;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 16px;
@@ -158,6 +158,124 @@
         .footer-links a:hover {
             color: var(--accent-orange);
         }
+
+        /* Research Monograph Feature */
+    .monograph {
+      background: var(--accent);
+      color: #F4F1EA;
+      padding: 56px 56px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    [data-theme="dark"] .monograph {
+      background: #1B2825;
+      border: 1px solid var(--rule);
+    }
+
+    .monograph .kicker { color: #D7B48D; }
+
+    .monograph h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1.18;
+      margin-top: 16px;
+      color: #FAF8F4;
+    }
+
+    .monograph p {
+      font-size: 0.96rem;
+      color: rgba(244, 241, 234, 0.84);
+      margin-top: 18px;
+      line-height: 1.72;
+    }
+
+    .monograph-cite {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: rgba(244, 241, 234, 0.68);
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(244, 241, 234, 0.18);
+    }
+
+    .monograph-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .btn-ivory {
+      background: #FAF8F4;
+      color: #161614;
+      border-color: #FAF8F4;
+    }
+    .btn-ivory:hover { background: #E9E4D8; }
+
+    .btn-ghost-ivory {
+      background: transparent;
+      color: #FAF8F4;
+      border-color: rgba(250, 248, 244, 0.35);
+    }
+    .btn-ghost-ivory:hover {
+      border-color: #FAF8F4;
+      background: rgba(250, 248, 244, 0.08);
+    }
+
+    .monograph-ledger {
+      border-left: 1px solid rgba(244, 241, 234, 0.2);
+      padding-left: 36px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .ml-row {
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(244, 241, 234, 0.14);
+    }
+    .ml-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .ml-key {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      color: #D7B48D;
+      line-height: 1.1;
+    }
+
+    .ml-val {
+      font-size: 0.82rem;
+      color: rgba(244, 241, 234, 0.78);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .research-columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+      margin-top: 48px;
+      padding-top: 36px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .rc-item h4 {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .rc-item p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.65;
+    }
+
     </style>
 </head>
 <body>
@@ -176,6 +294,44 @@
                 </ul>
             </nav>
         </header>
+
+                <div class="footer-links">
+        <article class="monograph" aria-label="Featured Research Monograph">
+          <div>
+            <span class="kicker">Featured Publication &middot; July 2026</span>
+            <h3>
+              Proof-of-Exploit: Cryptographically Verified LLM Cybersecurity Evaluation via Tiered Risk Metrics
+            </h3>
+            <p>
+              Standard AI safety benchmarks rely on static prompt-response heuristics that fail under real-world operational scrutiny. The Operational-Risk Framework (ORF) replaces subjective scoring with deterministic, sandboxed execution&mdash;verifying whether model outputs actually compile, execute, and produce measurable impact, then binding every finding to an ECDSA-P384 cryptographic attestation.
+            </p>
+            <div class="monograph-cite">
+              White, J. S. (Lead Author) &middot; <em>Journal of Cybersecurity and Privacy</em>, July 2026 &middot; ORCID 0000-0001-7433-9961
+            </div>
+            <div class="monograph-actions">
+              <a href="https://orcid.org/0000-0001-7433-9961" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-ivory">View Publication Record</a>
+            </div>
+          </div>
+
+          <aside class="monograph-ledger" aria-label="Framework Specifications">
+            <div class="ml-row">
+              <div class="ml-key">Execution-First</div>
+              <div class="ml-val">Sandboxed verification replaces prompt-only heuristics and LLM-as-judge guesswork.</div>
+            </div>
+            <div class="ml-row">
+              <div class="ml-key">ECDSA-P384</div>
+              <div class="ml-val">Tamper-evident cryptographic signing for reproducible institutional and regulatory audit trails.</div>
+            </div>
+            <div class="ml-row">
+              <div class="ml-key">CVSS v4.0 &amp; ATT&amp;CK</div>
+              <div class="ml-val">Tiered risk scoring aligned with NIST AI RMF 2.0, CVSS v4.0, and MITRE ATT&amp;CK tactics.</div>
+            </div>
+          </aside>
+        </article>
+        </div>
+
+        </br>
+        </br>
 
         <div class="grid-columns">
             <!-- Left Card: Tools -->
@@ -212,14 +368,7 @@
             </div>
         </div>
 
-        <div class="footer-links">
-            <a href="./readings.html"><i class="fa-solid fa-book-open"></i> Suggested Reading Lists</a>
-            <a href="https://www.mdpi.com/2624-800X/6/4/118" target="_blank"><i class="fa-solid fa-file-shield"></i> Latest Publication (MDPI ORF)</a>
-            	    </br></br>
-	    <h4> Latest Youtube Video </h4>
-         	<iframe width="560" height="315" src="https://www.youtube.com/embed/1HPh5SwWQHA?si=R0621w5DqDlFB8RR" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-        </div>
     </div>
 </body>
 </html>
