@@ -8,10 +8,14 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --card-bg: rgba(11, 15, 25, 0.80); /* Slightly more opaque so cards pop against the photo */
+            --card-bg: rgba(11, 15, 25, 0.82);
+            --card-elevated: rgba(17, 24, 39, 0.72);
             --border-color: rgba(255, 255, 255, 0.12);
+            --border-subtle: rgba(255, 255, 255, 0.08);
             --accent-orange: #E65300;
             --accent-cyan: #00f0ff;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
             --text-main: #f3f4f6;
             --text-muted: #9ca3af;
         }
@@ -19,40 +23,38 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            /* Faded background image using a gradient overlay */
-            background-image: linear-gradient(rgba(7, 9, 14, 0.82), rgba(7, 9, 14, 0.82)), url('backgroundsite.png');
+            background-image: linear-gradient(rgba(7, 9, 14, 0.82), rgba(7, 9, 14, 0.86)), url('backgroundsite.png');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
             background-attachment: fixed;
-            
-            background-color: #07090e; /* Fallback color */
+            background-color: #07090e;
             color: var(--text-main);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             min-height: 100vh;
             padding: 40px 20px;
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: flex-start;
         }
 
         .container {
             width: 100%;
-            max-width: 1100px;
+            max-width: 1120px;
             margin: 0 auto;
         }
 
         header {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 36px;
         }
 
         header h1 {
-            font-size: 2.2rem;
+            font-size: 2.25rem;
             letter-spacing: -0.5px;
             margin-bottom: 8px;
             color: #ffffff;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
         }
 
         header p {
@@ -65,8 +67,8 @@
             list-style: none;
             display: flex;
             justify-content: center;
-            gap: 15px;
-            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 14px;
         }
 
         .social-nav a {
@@ -88,13 +90,337 @@
             color: var(--accent-cyan);
             border-color: var(--accent-cyan);
             transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 240, 255, 0.15);
         }
 
+        /* =========================================
+           MODERN RESEARCH SLIDER (10s AUTO-ADVANCE)
+           ========================================= */
+        .slider-wrapper {
+            position: relative;
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+            overflow: hidden;
+            margin-bottom: 34px;
+        }
+
+        .slider-progress-track {
+            position: relative;
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .slider-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-orange));
+            transition: width 0.1s linear;
+        }
+
+        .slider-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 16px 28px;
+            border-bottom: 1px solid var(--border-subtle);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .slider-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+        }
+
+        .slider-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slider-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .slider-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(255, 255, 255, 0.22);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            padding: 0;
+        }
+
+        .slider-dot.active {
+            width: 26px;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.45);
+        }
+
+        .slider-arrows {
+            display: flex;
+            gap: 6px;
+        }
+
+        .slider-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .slider-btn:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            background: rgba(0, 240, 255, 0.08);
+        }
+
+        .slider-viewport {
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .slider-track {
+            display: flex;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        .slide {
+            min-width: 100%;
+            padding: 34px 36px 38px;
+            display: grid;
+            grid-template-columns: 1.35fr 0.85fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .slide {
+                grid-template-columns: 1fr;
+                padding: 26px 22px 30px;
+                gap: 24px;
+            }
+        }
+
+        .pub-badge-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .pub-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .badge-published {
+            background: rgba(0, 240, 255, 0.14);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(0, 240, 255, 0.32);
+        }
+
+        .badge-forthcoming {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+
+        .badge-working {
+            background: rgba(230, 83, 0, 0.18);
+            color: #fb923c;
+            border: 1px solid rgba(230, 83, 0, 0.38);
+        }
+
+        .pub-journal {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .slide h2,
+        .slide h3 {
+            font-size: clamp(1.32rem, 2.2vw, 1.75rem);
+            font-weight: 600;
+            line-height: 1.28;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .pub-authors {
+            font-size: 0.9rem;
+            color: #d1d5db;
+            margin-bottom: 14px;
+        }
+
+        .pub-authors strong {
+            color: #ffffff;
+        }
+
+        .pub-abstract {
+            font-size: 0.93rem;
+            color: rgba(243, 244, 246, 0.84);
+            line-height: 1.65;
+            margin-bottom: 20px;
+        }
+
+        .pub-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .btn-cyan {
+            background: rgba(0, 240, 255, 0.14);
+            color: var(--accent-cyan);
+            border-color: rgba(0, 240, 255, 0.35);
+        }
+
+        .btn-cyan:hover {
+            background: rgba(0, 240, 255, 0.24);
+            transform: translateY(-1px);
+        }
+
+        .btn-emerald {
+            background: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+            border-color: rgba(16, 185, 129, 0.38);
+        }
+
+        .btn-emerald:hover {
+            background: rgba(16, 185, 129, 0.26);
+            transform: translateY(-1px);
+        }
+
+        .btn-orange {
+            background: rgba(230, 83, 0, 0.18);
+            color: #fb923c;
+            border-color: rgba(230, 83, 0, 0.42);
+        }
+
+        .btn-orange:hover {
+            background: rgba(230, 83, 0, 0.28);
+            transform: translateY(-1px);
+        }
+
+        .pub-cite-line {
+            font-size: 0.79rem;
+            color: var(--text-muted);
+            padding-top: 14px;
+            border-top: 1px solid var(--border-subtle);
+            line-height: 1.5;
+        }
+
+        /* Right-hand Diagnostic / Specification Panel */
+        .pub-metrics-box {
+            background: var(--card-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 22px;
+        }
+
+        .pub-metrics-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent-cyan);
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .research-environmental .pub-metrics-title {
+            color: #34d399;
+        }
+
+        .research-networks .pub-metrics-title {
+            color: #fb923c;
+        }
+
+        .pub-metrics-list {
+            list-style: none;
+            display: grid;
+            gap: 14px;
+        }
+
+        .pub-metrics-list li {
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .pub-metrics-list li:last-child {
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .pub-metric-val {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.25;
+        }
+
+        .pub-metric-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            line-height: 1.45;
+        }
+
+        /* =========================================
+           TOOLS & COURSE UTILITIES GRID
+           ========================================= */
         .grid-columns {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 24px;
-            margin-bottom: 30px;
+            margin-bottom: 24px;
         }
 
         @media (max-width: 768px) {
@@ -108,7 +434,7 @@
             border: 1px solid var(--border-color);
             border-radius: 16px;
             padding: 28px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
             text-align: left;
         }
 
@@ -128,154 +454,18 @@
             text-decoration: none;
             font-size: 0.88rem;
             line-height: 1.5;
-            margin-bottom: 12px;
-            transition: color 0.2s ease;
+            margin-bottom: 11px;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .card a:last-child {
+            margin-bottom: 0;
         }
 
         .card a:hover {
             color: var(--accent-cyan);
-            text-decoration: underline;
+            transform: translateX(3px);
         }
-
-        .footer-links {
-            text-align: left;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 20px;
-            font-size: 0.9rem;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        }
-
-        .footer-links a {
-            color: var(--text-main);
-            text-decoration: none;
-            margin: 0 15px;
-            transition: color 0.2s;
-        }
-
-        .footer-links a:hover {
-            color: var(--accent-orange);
-        }
-
-        /* Research Monograph Feature */
-    .monograph {
-      background: var(--accent);
-      color: #F4F1EA;
-      padding: 56px 56px;
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 56px;
-      align-items: center;
-    }
-
-    [data-theme="dark"] .monograph {
-      background: #1B2825;
-      border: 1px solid var(--rule);
-    }
-
-    .monograph .kicker { color: #D7B48D; }
-
-    .monograph h3 {
-      font-family: var(--font-display);
-      font-size: clamp(1.85rem, 3vw, 2.5rem);
-      font-weight: 400;
-      line-height: 1.18;
-      margin-top: 16px;
-      color: #FAF8F4;
-    }
-
-    .monograph p {
-      font-size: 0.96rem;
-      color: rgba(244, 241, 234, 0.84);
-      margin-top: 18px;
-      line-height: 1.72;
-    }
-
-    .monograph-cite {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: rgba(244, 241, 234, 0.68);
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(244, 241, 234, 0.18);
-    }
-
-    .monograph-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 28px;
-    }
-
-    .btn-ivory {
-      background: #FAF8F4;
-      color: #161614;
-      border-color: #FAF8F4;
-    }
-    .btn-ivory:hover { background: #E9E4D8; }
-
-    .btn-ghost-ivory {
-      background: transparent;
-      color: #FAF8F4;
-      border-color: rgba(250, 248, 244, 0.35);
-    }
-    .btn-ghost-ivory:hover {
-      border-color: #FAF8F4;
-      background: rgba(250, 248, 244, 0.08);
-    }
-
-    .monograph-ledger {
-      border-left: 1px solid rgba(244, 241, 234, 0.2);
-      padding-left: 36px;
-      display: grid;
-      gap: 22px;
-    }
-
-    .ml-row {
-      padding-bottom: 18px;
-      border-bottom: 1px solid rgba(244, 241, 234, 0.14);
-    }
-    .ml-row:last-child { border-bottom: none; padding-bottom: 0; }
-
-    .ml-key {
-      font-family: var(--font-display);
-      font-size: 1.65rem;
-      color: #D7B48D;
-      line-height: 1.1;
-    }
-
-    .ml-val {
-      font-size: 0.82rem;
-      color: rgba(244, 241, 234, 0.78);
-      margin-top: 4px;
-      line-height: 1.45;
-    }
-
-    .research-columns {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 36px;
-      margin-top: 48px;
-      padding-top: 36px;
-      border-top: 1px solid var(--rule);
-    }
-
-    .rc-item h4 {
-      font-family: var(--font-display);
-      font-size: 1.38rem;
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    .rc-item p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-top: 10px;
-      line-height: 1.65;
-    }
-
     </style>
 </head>
 <body>
@@ -283,7 +473,7 @@
         <header>
             <h1>Joshua S. White, PhD</h1>
             <p>Assistant Professor &nbsp;&bull;&nbsp; Engineer</p>
-            <nav class="social-nav">
+            <nav class="social-nav" aria-label="Academic and social links">
                 <ul>
                     <li><a href="https://orcid.org/0000-0001-7433-9961" title="ORCID"><i class="fa-brands fa-orcid"></i></a></li>
                     <li><a href="https://www.researchgate.net/profile/Joshua-White-26" title="ResearchGate"><i class="fa-brands fa-researchgate"></i></a></li>
@@ -295,61 +485,193 @@
             </nav>
         </header>
 
-                <div class="footer-links">
-        <article class="monograph" aria-label="Featured Research Monograph">
-          <div>
-            <span class="kicker">Featured Publication &middot; July 2026</span>
-            <h3>
-              Proof-of-Exploit: Cryptographically Verified LLM Cybersecurity Evaluation via Tiered Risk Metrics
-            </h3>
-            <p>
-              Standard AI safety benchmarks rely on static prompt-response heuristics that fail under real-world operational scrutiny. The Operational-Risk Framework (ORF) replaces subjective scoring with deterministic, sandboxed execution&mdash;verifying whether model outputs actually compile, execute, and produce measurable impact, then binding every finding to an ECDSA-P384 cryptographic attestation.
-            </p>
-            <div class="monograph-cite">
-              White, J. S. (Lead Author) &middot; <em>Journal of Cybersecurity and Privacy</em>, July 2026 &middot; ORCID 0000-0001-7433-9961
+        <!-- Featured Research Auto-Slider (10s Interval) -->
+        <section class="slider-wrapper" id="researchSlider" aria-label="Featured Research Slider">
+            <div class="slider-progress-track" aria-hidden="true">
+                <div class="slider-progress-bar" id="sliderProgressBar"></div>
             </div>
-            <div class="monograph-actions">
-              <a href="https://orcid.org/0000-0001-7433-9961" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-ivory">View Publication Record</a>
-            </div>
-          </div>
 
-          <aside class="monograph-ledger" aria-label="Framework Specifications">
-            <div class="ml-row">
-              <div class="ml-key">Execution-First</div>
-              <div class="ml-val">Sandboxed verification replaces prompt-only heuristics and LLM-as-judge guesswork.</div>
-            </div>
-            <div class="ml-row">
-              <div class="ml-key">ECDSA-P384</div>
-              <div class="ml-val">Tamper-evident cryptographic signing for reproducible institutional and regulatory audit trails.</div>
-            </div>
-            <div class="ml-row">
-              <div class="ml-key">CVSS v4.0 &amp; ATT&amp;CK</div>
-              <div class="ml-val">Tiered risk scoring aligned with NIST AI RMF 2.0, CVSS v4.0, and MITRE ATT&amp;CK tactics.</div>
-            </div>
-          </aside>
-        </article>
-        </div>
+            <div class="slider-topbar">
+                <div class="slider-label">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Research &amp; Working Papers Spotlight</span>
+                </div>
 
-        </br>
-        </br>
+                <div class="slider-controls">
+                    <div class="slider-dots" role="tablist" aria-label="Select featured research slide">
+                        <button class="slider-dot active" type="button" role="tab" aria-selected="true" aria-label="Slide 1: Proof-of-Exploit LLM Evaluation" data-index="0"></button>
+                        <button class="slider-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 2: Sentinel-2 Urban Green Space Mapping" data-index="1"></button>
+                        <button class="slider-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 3: The Quiet Death of Weak Ties" data-index="2"></button>
+                    </div>
+                    <div class="slider-arrows">
+                        <button class="slider-btn" type="button" id="prevSlide" aria-label="Previous research item">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button class="slider-btn" type="button" id="nextSlide" aria-label="Next research item">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
 
+            <div class="slider-viewport">
+                <div class="slider-track" id="sliderTrack">
+                    <!-- Slide 1: Existing Featured Monograph -->
+                    <article class="slide research-featured research-cyber">
+                        <div>
+                            <div class="pub-badge-row">
+                                <span class="pub-badge badge-published">Featured Publication &middot; July 2026</span>
+                                <span class="pub-journal">Journal of Cybersecurity and Privacy</span>
+                            </div>
+                            <h3>Proof-of-Exploit: Cryptographically Verified LLM Cybersecurity Evaluation via Tiered Risk Metrics</h3>
+                            <p class="pub-authors">
+                                <strong>Joshua S. White</strong> (Lead Author) &middot; SecureMind Research
+                            </p>
+                            <p class="pub-abstract">
+                                Standard AI safety benchmarks rely on static prompt-response heuristics that fail under real-world operational scrutiny. The Operational-Risk Framework (ORF) replaces subjective scoring with deterministic, sandboxed execution&mdash;verifying whether model outputs actually compile, execute, and produce measurable impact, then binding every finding to an ECDSA-P384 cryptographic attestation.
+                            </p>
+                            <div class="pub-actions">
+                                <a href="https://orcid.org/0000-0001-7433-9961" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> View Publication Record
+                                </a>
+                            </div>
+                            <div class="pub-cite-line">
+                                White, J. S. (Lead Author). <em>Journal of Cybersecurity and Privacy</em>, July 2026 &middot; ORCID 0000-0001-7433-9961
+                            </div>
+                        </div>
+
+                        <aside class="pub-metrics-box" aria-label="Framework Specifications">
+                            <div class="pub-metrics-title">Framework Specifications</div>
+                            <ul class="pub-metrics-list">
+                                <li>
+                                    <div class="pub-metric-val">Execution-First</div>
+                                    <div class="pub-metric-desc">Sandboxed verification replaces prompt-only heuristics and LLM-as-judge guesswork.</div>
+                                </li>
+                                <li>
+                                    <div class="pub-metric-val">ECDSA-P384</div>
+                                    <div class="pub-metric-desc">Tamper-evident cryptographic signing for reproducible institutional and regulatory audit trails.</div>
+                                </li>
+                                <li>
+                                    <div class="pub-metric-val">CVSS v4.0 &amp; ATT&amp;CK</div>
+                                    <div class="pub-metric-desc">Tiered risk scoring aligned with NIST AI RMF 2.0, CVSS v4.0, and MITRE ATT&amp;CK tactics.</div>
+                                </li>
+                            </ul>
+                        </aside>
+                    </article>
+
+                    <!-- Slide 2: User-Provided Environmental Article -->
+                    <article class="slide research-featured research-environmental">
+                        <div>
+                            <div class="pub-badge-row">
+                                <span class="pub-badge badge-forthcoming">Forthcoming Joint Research</span>
+                                <span class="pub-journal">Environmental Remote Sensing &amp; Geospatial Diagnostics</span>
+                            </div>
+                            <h3>Why Opportunistic Citizen-Science Imagery Fails as Ground Truth for 10&nbsp;m Sentinel-2 Urban Green Space Mapping: A Diagnostic Evaluation of Scale, GPS, and Phenological Mismatch</h3>
+                            <p class="pub-authors">
+                                <strong>Joshua S. White</strong> and <strong>Kate Polivka</strong> &middot; Veridian Quantitative Joint Manuscript
+                            </p>
+                            <p class="pub-abstract">
+                                Urban ecological assessments, ESG disclosures, and municipal sustainability studies increasingly rely on opportunistic citizen-science photographs to validate satellite-derived green space maps. This diagnostic study evaluates why crowdsourced ground observations systematically break down when paired with 10&nbsp;m Sentinel-2 multispectral imagery, isolating compounding errors from spatial scale discrepancy, consumer GPS positional drift, and phenological timing mismatch across urban canopies.
+                            </p>
+                            <div class="pub-actions">
+                                <a href="#book" class="btn btn-emerald">
+                                    <i class="fa-regular fa-file-lines"></i> Request Preprint Briefing
+                                </a>
+                            </div>
+                            <div class="pub-cite-line">
+                                White, J. S.; Polivka, K. <em>Forthcoming Manuscript</em>. Advance technical briefing available to institutional and environmental advisory clients upon request.
+                            </div>
+                        </div>
+
+                        <aside class="pub-metrics-box" aria-label="Key environmental research themes">
+                            <div class="pub-metrics-title">Diagnostic Focus</div>
+                            <ul class="pub-metrics-list">
+                                <li>
+                                    <div class="pub-metric-val">10&nbsp;m Sentinel-2 Resolution</div>
+                                    <div class="pub-metric-desc">Quantifies mixed-pixel and sub-pixel bias when point-level street photography is projected onto satellite grids.</div>
+                                </li>
+                                <li>
+                                    <div class="pub-metric-val">GPS Positional Uncertainty</div>
+                                    <div class="pub-metric-desc">Diagnoses how urban canyon multipath and handheld coordinate drift misalign ground labels across parcel boundaries.</div>
+                                </li>
+                                <li>
+                                    <div class="pub-metric-val">Phenological Mismatch</div>
+                                    <div class="pub-metric-desc">Examines seasonal canopy shifts between opportunistic photo capture dates and satellite overpass windows.</div>
+                                </li>
+                                <li>
+                                    <div class="pub-metric-val">Defensible Environmental Baselines</div>
+                                    <div class="pub-metric-desc">Informs auditable ground-truthing protocols for environmental diligence, land-use modeling, and multilateral impact evaluation.</div>
+                                </li>
+                            </ul>
+                        </aside>
+                    </article>
+
+                    <!-- Slide 3: Attached Manuscript (The Quiet Death of Weak Ties) -->
+                    <article class="slide research-featured research-networks">
+                        <div>
+                            <div class="pub-badge-row">
+                                <span class="pub-badge badge-working">Forthcoming Manuscript &middot; ABM Study</span>
+                                <span class="pub-journal">Organization Design &amp; Computational Networks</span>
+                            </div>
+                            <h3>The Quiet Death of Weak Ties: Organization Design in the Era of Enterprise Large Language Models</h3>
+                            <p class="pub-authors">
+                                <strong>Joshua S. White</strong> &middot; Management and Justice Studies, Utica University
+                            </p>
+                            <p class="pub-abstract">
+                                Enterprise LLMs with RAG accelerate explicit knowledge retrieval while acting as frictionless &ldquo;synthetic connectors&rdquo; that absorb routine cross-departmental inquiries. Across 6,670 two-year (104-workweek) agent-based simulations (<code>SyntheticConnectorABM</code>) on five empirical and synthetic topologies, standard LLM adoption boosts explicit velocity while eroding cross-silo weak-tie survival by 11&ndash;32 percentage points and destabilizing informal Connectors&mdash;a paradox remediated by AI-to-Human Referral and Peer Verification nudges.
+                            </p>
+                            <div class="pub-actions">
+                                <a href="https://github.com/securemindorg/LLMs-as-Synthetics-Connectors-The-Quiet-Death-of-Weak-Ties" target="_blank" rel="noopener noreferrer" class="btn btn-orange">
+                                    <i class="fa-brands fa-github"></i> Replication &amp; Simulation Code
+                                </a>
+                            </div>
+                            <div class="pub-cite-line">
+                                White, J. S. <em>The Quiet Death of Weak Ties: Organization Design in the Era of Enterprise Large Language Models</em> (104-week ABM, 6,670 runs).
+                            </div>
+                        </div>
+
+                        <aside class="pub-metrics-box" aria-label="Key organizational network findings">
+                            <div class="pub-metrics-title">Simulation &amp; Design Highlights</div>
+                            <ul class="pub-metrics-list">
+                                <li>
+                                    <div class="pub-metric-val">6,670 Runs &middot; 104 Workweeks</div>
+                                    <div class="pub-metric-desc">Evaluates <code>eu_core</code>, <code>enron_core</code>, and siloed, corporate, and flat Stochastic Block Models.</div>
+                                </li>
+                                <li>
+                                    <div class="pub-metric-val">-11 to -32 pts Tie Survival</div>
+                                    <div class="pub-metric-desc">High standard LLM adoption (&alpha; = 0.75) accelerates explicit speed while thinning cross-silo bridges and modularity balance.</div>
+                                </li>
+                                <li>
+                                    <div class="pub-metric-val">Connector Rank Destabilization</div>
+                                    <div class="pub-metric-desc">Spearman &rho; drops across topologies (down to 0.465 in flat networks) as routine brokerage shifts to AI.</div>
+                                </li>
+                                <li>
+                                    <div class="pub-metric-val">Referral &amp; Peer Verification</div>
+                                    <div class="pub-metric-desc">Workflow nudges restore or exceed pre-AI cross-silo tie survival and broker stability while keeping most velocity gains.</div>
+                                </li>
+                            </ul>
+                        </aside>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tools & Course Utilities Grid -->
         <div class="grid-columns">
-            <!-- Left Card: Tools -->
             <div class="card">
                 <h3>Tools</h3>
-                <a href="http://securemind.org/Utica-Document-Analysis/">Stylometrics & Advanced Text Analytic Document Analysis</a> 
-                <a href="http://securemind.org/Utica-Document-Analysis/better-writer-stylometrics.html">Better Writer - Formative Stylometric Suite & Diagnostic Analyzer</a> 
-				<a href="http://securemind.org/Utica-Document-Analysis/check-bibtex.html">Check BibTex Utility</a>
-                <a href="http://securemind.org/utica-scheduling-generator/">Department Course Scheduling Generator</a> 
-                <a href="http://securemind.org/utica-doorcard-generator/">Faculty Office Door Card Generator</a>  
+                <a href="http://securemind.org/Utica-Document-Analysis/">Stylometrics &amp; Advanced Text Analytic Document Analysis</a>
+                <a href="http://securemind.org/Utica-Document-Analysis/better-writer-stylometrics.html">Better Writer - Formative Stylometric Suite &amp; Diagnostic Analyzer</a>
+                <a href="http://securemind.org/Utica-Document-Analysis/check-bibtex.html">Check BibTex Utility</a>
+                <a href="http://securemind.org/utica-scheduling-generator/">Department Course Scheduling Generator</a>
+                <a href="http://securemind.org/utica-doorcard-generator/">Faculty Office Door Card Generator</a>
                 <a href="http://securemind.org/utica-signature-generator/">University Email Signature Generator</a>
-                <a href="http://securemind.org/utica-student-resume-ats/">Student Resume ATS Scan Optimizer</a> 
+                <a href="http://securemind.org/utica-student-resume-ats/">Student Resume ATS Scan Optimizer</a>
                 <a href="http://securemind.org/research-utilities/researchscaffold-structure-generator.html">ResearchScaffold Directory Structure Generator</a>
                 <a href="https://securemind.org/research-utilities/data-inspection-utility.html">EDA Data Inspection Utility</a>
                 <a href="https://github.com/securemindorg/MarketDash">Market Dash - Live Updating Stock and Crypto Tracker with News Feed Integration</a>
             </div>
 
-            <!-- Right Card: Course Utilities -->
             <div class="card">
                 <h3>Course Utilities</h3>
                 <a href="http://securemind.org/uu-course-jeopardy-games/ecn-241-review-utility.html">ECN 241 Statistics - Course Review Utility</a>
@@ -360,15 +682,80 @@
                 <a href="https://securemind.org/ECN-241-Probability/">ECN 241 Statistics - Spin It To Win It Probability Game</a>
                 <a href="http://securemind.org/uu-course-jeopardy-games/ECN-241-HypothesisTestingStatsFued.html">ECN 241 Statistics - Hypothesis Testing StatsFued Game</a>
                 <a href="http://securemind.org/uu-course-jeopardy-games/ecn-241-sudden-death-summit-climb.html">ECN 241 Statistics - Sudden Death Summit Climb Game</a>
-				<a href="http://securemind.org/ecn-347-horserace/">ECN 347 Sports Economics - Horse Race Betting Statistics</a>  
+                <a href="http://securemind.org/ecn-347-horserace/">ECN 347 Sports Economics - Horse Race Betting Statistics</a>
                 <a href="https://securemind.org/uu-course-jeopardy-games/mgt-325-midsemester-jeopardy.html">MGT 325 Management of Tech - MidSemester Jeopardy Game</a>
-                <a href="http://securemind.org/uu-course-jeopardy-games/mgt-325-spooky-halloween-jeopardy.html">MGT 325 Management of Tech - Halloween Jeopardy Game</a>
-                <a href="http://securemind.org/uu-course-jeopardy-games/mgt-325-SpotTheAIHypeGame.html">MGT 325 Management of Tech - Spot the AI Hype Game</a>
-				<a href="https://securemind.org/uu-course-jeopardy-games/acc-201-equity-challenge.html">ACC 201 Financial Accounting - Equity Challenge Game</a>
+                <a href="https://securemind.org/uu-course-jeopardy-games/mgt-325-spooky-halloween-jeopardy.html">MGT 325 Management of Tech - Halloween Jeopardy Game</a>
+                <a href="https://securemind.org/uu-course-jeopardy-games/mgt-325-SpotTheAIHypeGame.html">MGT 325 Management of Tech - Spot the AI Hype Game</a>
+                <a href="https://securemind.org/uu-course-jeopardy-games/acc-201-equity-challenge.html">ACC 201 Financial Accounting - Equity Challenge Game</a>
             </div>
         </div>
-
-
     </div>
+
+    <script>
+        (function () {
+            const DURATION_MS = 10000; // 10 seconds per slide
+            const TICK_MS = 50;
+
+            const slider = document.getElementById('researchSlider');
+            const track = document.getElementById('sliderTrack');
+            const slides = Array.from(track.children);
+            const dots = Array.from(document.querySelectorAll('.slider-dot'));
+            const prevBtn = document.getElementById('prevSlide');
+            const nextBtn = document.getElementById('nextSlide');
+            const progressBar = document.getElementById('sliderProgressBar');
+
+            let currentIndex = 0;
+            let elapsed = 0;
+            let isPaused = false;
+
+            function renderSlide(index) {
+                currentIndex = (index + slides.length) % slides.length;
+                track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+                dots.forEach((dot, idx) => {
+                    const active = idx === currentIndex;
+                    dot.classList.toggle('active', active);
+                    dot.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+
+                elapsed = 0;
+                progressBar.style.width = '0%';
+            }
+
+            function nextSlide() {
+                renderSlide(currentIndex + 1);
+            }
+
+            function prevSlide() {
+                renderSlide(currentIndex - 1);
+            }
+
+            dots.forEach((dot) => {
+                dot.addEventListener('click', () => {
+                    const targetIndex = Number(dot.dataset.index);
+                    renderSlide(targetIndex);
+                });
+            });
+
+            prevBtn.addEventListener('click', prevSlide);
+            nextBtn.addEventListener('click', nextSlide);
+
+            slider.addEventListener('mouseenter', () => { isPaused = true; });
+            slider.addEventListener('mouseleave', () => { isPaused = false; });
+            slider.addEventListener('focusin', () => { isPaused = true; });
+            slider.addEventListener('focusout', () => { isPaused = false; });
+
+            setInterval(() => {
+                if (isPaused) return;
+                elapsed += TICK_MS;
+                const pct = Math.min((elapsed / DURATION_MS) * 100, 100);
+                progressBar.style.width = `${pct}%`;
+
+                if (elapsed >= DURATION_MS) {
+                    nextSlide();
+                }
+            }, TICK_MS);
+        })();
+    </script>
 </body>
 </html>
