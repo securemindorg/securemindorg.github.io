@@ -15,7 +15,7 @@
             --accent-orange: #E65300;
             --accent-cyan: #00f0ff;
             --accent-emerald: #10b981;
-            --accent-amber: #f59e0b;
+            --accent-violet: #a78bfa;
             --text-main: #f3f4f6;
             --text-muted: #9ca3af;
         }
@@ -263,6 +263,12 @@
             border: 1px solid rgba(230, 83, 0, 0.38);
         }
 
+        .badge-pedagogy {
+            background: rgba(167, 139, 250, 0.16);
+            color: #c4b5fd;
+            border: 1px solid rgba(167, 139, 250, 0.38);
+        }
+
         .pub-journal {
             font-size: 0.82rem;
             color: var(--text-muted);
@@ -293,6 +299,15 @@
             color: rgba(243, 244, 246, 0.84);
             line-height: 1.65;
             margin-bottom: 20px;
+        }
+
+        .pub-abstract code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.84em;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 2px 6px;
+            border-radius: 5px;
+            color: #e5e7eb;
         }
 
         .pub-actions {
@@ -348,12 +363,32 @@
             transform: translateY(-1px);
         }
 
+        .btn-violet {
+            background: rgba(167, 139, 250, 0.16);
+            color: #c4b5fd;
+            border-color: rgba(167, 139, 250, 0.4);
+        }
+
+        .btn-violet:hover {
+            background: rgba(167, 139, 250, 0.26);
+            transform: translateY(-1px);
+        }
+
         .pub-cite-line {
             font-size: 0.79rem;
             color: var(--text-muted);
             padding-top: 14px;
             border-top: 1px solid var(--border-subtle);
             line-height: 1.5;
+        }
+
+        .pub-cite-line a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+
+        .pub-cite-line a:hover {
+            text-decoration: underline;
         }
 
         /* Right-hand Diagnostic / Specification Panel */
@@ -381,6 +416,10 @@
 
         .research-networks .pub-metrics-title {
             color: #fb923c;
+        }
+
+        .research-pedagogy .pub-metrics-title {
+            color: #c4b5fd;
         }
 
         .pub-metrics-list {
@@ -502,6 +541,7 @@
                         <button class="slider-dot active" type="button" role="tab" aria-selected="true" aria-label="Slide 1: Proof-of-Exploit LLM Evaluation" data-index="0"></button>
                         <button class="slider-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 2: Sentinel-2 Urban Green Space Mapping" data-index="1"></button>
                         <button class="slider-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 3: The Quiet Death of Weak Ties" data-index="2"></button>
+                        <button class="slider-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 4: The Trust-Calibration Gap in Higher Education" data-index="3"></button>
                     </div>
                     <div class="slider-arrows">
                         <button class="slider-btn" type="button" id="prevSlide" aria-label="Previous research item">
@@ -525,18 +565,18 @@
                             </div>
                             <h3>Proof-of-Exploit: Cryptographically Verified LLM Cybersecurity Evaluation via Tiered Risk Metrics</h3>
                             <p class="pub-authors">
-                                <strong>Joshua S. White</strong> (Lead Author) &middot; SecureMind Research
+                                <strong>Joshua White</strong>, <strong>Kara Zaffarano</strong>, <strong>John Stacy</strong>, and <strong>Xiaomin Bian</strong>
                             </p>
                             <p class="pub-abstract">
                                 Standard AI safety benchmarks rely on static prompt-response heuristics that fail under real-world operational scrutiny. The Operational-Risk Framework (ORF) replaces subjective scoring with deterministic, sandboxed execution&mdash;verifying whether model outputs actually compile, execute, and produce measurable impact, then binding every finding to an ECDSA-P384 cryptographic attestation.
                             </p>
                             <div class="pub-actions">
-                                <a href="https://orcid.org/0000-0001-7433-9961" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> View Publication Record
+                                <a href="https://doi.org/10.3390/jcp6040118" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> View Published Article (DOI)
                                 </a>
                             </div>
                             <div class="pub-cite-line">
-                                White, J. S. (Lead Author). <em>Journal of Cybersecurity and Privacy</em>, July 2026 &middot; ORCID 0000-0001-7433-9961
+                                White, J., Zaffarano, K., Stacy, J., &amp; Bian, X. (2026). Proof-of-Exploit: Cryptographically Verified LLM Cybersecurity Evaluation via Tiered Risk Metrics in the Operational-Risk Framework. <em>Journal of Cybersecurity and Privacy</em>, <em>6</em>(4), 118. <a href="https://doi.org/10.3390/jcp6040118" target="_blank" rel="noopener noreferrer">https://doi.org/10.3390/jcp6040118</a>
                             </div>
                         </div>
 
@@ -606,7 +646,7 @@
                         </aside>
                     </article>
 
-                    <!-- Slide 3: Attached Manuscript (The Quiet Death of Weak Ties) -->
+                    <!-- Slide 3: The Quiet Death of Weak Ties -->
                     <article class="slide research-featured research-networks">
                         <div>
                             <div class="pub-badge-row">
@@ -652,6 +692,53 @@
                             </ul>
                         </aside>
                     </article>
+
+                    <!-- Slide 4: The Trust-Calibration Gap in Higher Education -->
+                    <article class="slide research-featured research-pedagogy">
+                        <div>
+                            <div class="pub-badge-row">
+                                <span class="pub-badge badge-pedagogy">Submission-Ready Draft &middot; Nov 2026</span>
+                                <span class="pub-journal">Higher Education &amp; GenAI Pedagogy</span>
+                            </div>
+                            <h3>The Trust-Calibration Gap: Empirical Evidence on GenAI Reliance and Verification Dynamics in Higher Education</h3>
+                            <p class="pub-authors">
+                                <strong>Joshua S. White, PhD</strong> and <strong>Xiaomin Bian, PhD</strong> &middot; School of Business and Justice Studies, Utica University
+                            </p>
+                            <p class="pub-abstract">
+                                Extending Microsoft&rsquo;s cognitive complacency framework into higher education (<em>N</em> = 286 across 2025&ndash;2026 cohorts), this study finds that higher AI confidence suppresses verification rigor (&rho; = &minus;0.34, <em>p</em> &lt; 0.001), yet students maintain a net-negative trust-calibration gap (&minus;0.25, <em>SD</em> = 1.28) and widening calibrated skepticism over time (<em>t</em> = 2.14, <em>p</em> = 0.033). Trust variance is governed by domain risk awareness and task criticality rather than age, motivating a three-pillar GenAI-Pedagogy Framework.
+                            </p>
+                            <div class="pub-actions">
+                                <a href="#book" class="btn btn-violet">
+                                    <i class="fa-solid fa-graduation-cap"></i> Pre-Submission Manuscript &amp; Framework
+                                </a>
+                            </div>
+                            <div class="pub-cite-line">
+                                White, J. S., &amp; Bian, X. (Nov. 25, 2026). <em>The Trust-Calibration Gap: Empirical Evidence on GenAI Reliance and Verification Dynamics in Higher Education</em> (with acknowledgment to Michael B. McCarthy, PhD).
+                            </div>
+                        </div>
+
+                        <aside class="pub-metrics-box" aria-label="Higher education study highlights">
+                            <div class="pub-metrics-title">Empirical &amp; Pedagogical Highlights</div>
+                            <ul class="pub-metrics-list">
+                                <li>
+                                    <div class="pub-metric-val">N = 286 &middot; 2025&ndash;2026 Cohorts</div>
+                                    <div class="pub-metric-desc">Spans Business &amp; Management, Computer Science &amp; Cybersecurity, and Healthcare/other disciplines at Utica University.</div>
+                                </li>
+                                <li>
+                                    <div class="pub-metric-val">&rho; = &minus;0.34 (p &lt; 0.001)</div>
+                                    <div class="pub-metric-desc">Higher AI confidence suppresses verification rigor, while mean calibration gap sits at &minus;0.25 and widens YoY (<em>p</em> = 0.033).</div>
+                                </li>
+                                <li>
+                                    <div class="pub-metric-val">22% to 83% Verification</div>
+                                    <div class="pub-metric-desc">Rises from low-stakes text formatting (4.03/5.00 confidence, 22% verified) to legal/compliance analysis (2.96/5.00, 83% verified).</div>
+                                </li>
+                                <li>
+                                    <div class="pub-metric-val">GenAI-Pedagogy Framework</div>
+                                    <div class="pub-metric-desc">Pairs a Progressive Automation Scale with mandatory Verification Gates and Cognitive Offloading Guidelines.</div>
+                                </li>
+                            </ul>
+                        </aside>
+                    </article>
                 </div>
             </div>
         </section>
@@ -684,7 +771,7 @@
                 <a href="http://securemind.org/uu-course-jeopardy-games/ecn-241-sudden-death-summit-climb.html">ECN 241 Statistics - Sudden Death Summit Climb Game</a>
                 <a href="http://securemind.org/ecn-347-horserace/">ECN 347 Sports Economics - Horse Race Betting Statistics</a>
                 <a href="https://securemind.org/uu-course-jeopardy-games/mgt-325-midsemester-jeopardy.html">MGT 325 Management of Tech - MidSemester Jeopardy Game</a>
-                <a href="https://securemind.org/uu-course-jeopardy-games/mgt-325-spooky-halloween-jeopardy.html">MGT 325 Management of Tech - Halloween Jeopardy Game</a>
+                <a href="https://securemind.org/uu-course-jeopardy-games/mgt-325-spooky-halloween-jeopardy.html">MGT 325 Management of Tech - Halloween Probability Jeopardy Game</a>
                 <a href="https://securemind.org/uu-course-jeopardy-games/mgt-325-SpotTheAIHypeGame.html">MGT 325 Management of Tech - Spot the AI Hype Game</a>
                 <a href="https://securemind.org/uu-course-jeopardy-games/acc-201-equity-challenge.html">ACC 201 Financial Accounting - Equity Challenge Game</a>
             </div>
